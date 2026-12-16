@@ -1,0 +1,16 @@
+/**
+ * @param { import("knex").Knex } knex
+ * @returns { Promise<void> }
+ */
+exports.up = async (knex) => {
+  await knex.schema.createTable("processes", (table) => {
+    table.increments("id");
+    table.integer("step_no").notNullable().unique();
+    table.string("name").notNullable();
+    table.timestamps(true, true);
+  });
+};
+
+exports.down = async (knex) => {
+  await knex.schema.dropTable("processes");
+};
