@@ -1,0 +1,29 @@
+{
+  "name": "seiza_code",
+  "version": "1.0.0",
+  "description": "星座コード",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "cd front && npm install && npm run build && rm -rf ../public && cp -r dist ../public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hananaanaa87/SEIZA_CODE.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/hananaanaa87/SEIZA_CODE/issues"
+  },
+  "homepage": "https://github.com/hananaanaa87/SEIZA_CODE#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
