@@ -3,18 +3,18 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 
-function PartsSelect({ parts, value, onChange }) {
+function PartsSelect(props) {
   return (
     <FormControl sx={{ m: 1, width: 300 }}>
       <InputLabel id="part-label">品番/製造番号</InputLabel>
       <Select
         labelId="part-label"
-        label="品番"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
+        label="品番/製造番号"
+        value={props.value}
+        onChange={(e) => props.onChange(e.target.value)}
       >
-        {parts.map((part) => (
-          <MenuItem key={part.id} value={part.id}>
+        {props.parts.map((part) => (
+          <MenuItem key={part.id} value={part.code_text}>
             {part.part_no} / {part.serial_no}
           </MenuItem>
         ))}

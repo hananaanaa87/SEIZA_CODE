@@ -2034,7 +2034,7 @@ function makeCodeImage(text, opt = {}) {
   drawSymbol(cv, sym, p, { margin: 2 });
   return cv.toDataURL("image/png");
 }
-console.log(makeCodeImage("A"));
+// console.log(makeCodeImage("A"));
 
 export {
   makeCodeImage,

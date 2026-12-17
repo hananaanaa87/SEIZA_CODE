@@ -4,7 +4,9 @@ function SeizaMakeButton(props) {
   return (
     <div>
       <button
-        onClick={() => props.setCodeUrl(makeCodeImage(props.parts.code_text))}
+        onClick={() => {
+          if (props.text) props.setCodeUrl(makeCodeImage(props.text));
+        }}
       >
         コード生成
       </button>
