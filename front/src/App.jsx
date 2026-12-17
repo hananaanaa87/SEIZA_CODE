@@ -9,9 +9,9 @@ import SeizaMakeButton from "./SeizaMakeButton";
 function App() {
   // const [companies, setCompanies] = useState([]);
   // const [companyId, setCompanyId] = useState("");
-  const [parts, setParts] = useState([]);
-  const [partId, setPartId] = useState("");
-  const [codeUrl, setCodeUrl] = useState("");
+  const [parts, setParts] = useState([]); // 部品の一覧を入れる箱（最初は空の配列）
+  const [partId, setPartId] = useState(""); // 選んだ部品の code_text を入れる箱（最初は空）
+  const [codeUrl, setCodeUrl] = useState(""); // 作ったコードの画像を入れる箱（最初は空）
 
   // useEffect(() => {
   //   async function getCompanies() {
