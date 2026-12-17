@@ -14,6 +14,10 @@ function setupServer() {
     const companies = await knex("companies").select("*");
     res.json(companies);
   });
+  app.get("/api/parts", async (req, res) => {
+    const parts = await knex("parts").select("*");
+    res.json(parts);
+  });
 
   return app;
 }

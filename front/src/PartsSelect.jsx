@@ -6,7 +6,7 @@ import Select from "@mui/material/Select";
 function PartsSelect({ parts, value, onChange }) {
   return (
     <FormControl sx={{ m: 1, width: 300 }}>
-      <InputLabel id="part-label">品番</InputLabel>
+      <InputLabel id="part-label">品番/製造番号</InputLabel>
       <Select
         labelId="part-label"
         label="品番"
