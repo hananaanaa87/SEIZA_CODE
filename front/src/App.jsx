@@ -1,13 +1,17 @@
 import { useState, useEffect } from "react";
-import Button from "@mui/material/Button";
+// import Button from "@mui/material/Button";
 import CompanySelect from "./CompanySelect";
 import PartsSelect from "./PartsSelect";
+
+import SeizaCode from "./SeizaCord";
+import { SeizaMakeButton } from "./SeizaMakeButton";
 
 function App() {
   const [companies, setCompanies] = useState([]);
   const [companyId, setCompanyId] = useState("");
   const [parts, setParts] = useState([]);
   const [partId, setPartId] = useState("");
+  const [codeUrl, setCodeUrl] = useState("");
 
   useEffect(() => {
     async function getCompanies() {
@@ -38,7 +42,9 @@ function App() {
       <br />
       <PartsSelect parts={parts} value={partId} onChange={setPartId} />
       <br />
-      <Button variant="contained">コード生成</Button>
+      <SeizaMakeButton setCodeUrl={setCodeUrl} parts={parts} />
+      <br />
+      <SeizaCode url={codeUrl} />
     </>
   );
 }
