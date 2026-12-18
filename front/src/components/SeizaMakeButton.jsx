@@ -1,4 +1,4 @@
-import { makeCodeImage } from "./seiza/seiza";
+import { makeCodeImage } from "../seiza/seiza";
 
 function SeizaMakeButton(props) {
   return (
