@@ -5,7 +5,10 @@
      makeCodeImage(本文, オプション) … 本文から SEIZA コードの画像（PNG の data URL）を作る
      buildSymbol(オプション) / drawSymbol(canvas, sym, 点の間隔) … 細かく制御したいとき
      readImage(画像データ) … 写真から読み取る（本文は 結果.res.msg.text、追記は 結果.res.appends）
-     toDay("2026-12-01") … 追記タイル用に日付を日数に変える */
+     toDay("2026-12-01") … 追記タイル用に日付を日数に変える
+   アプリ（SEIZA Tracker）からはこの2つだけ使えばよい：
+     makeCodeFromRecords(本文, 記録の配列) … 記録（DB の records）を入れたコード画像を作る
+     readCodeFromFile(画像ファイル) … 画像ファイルを読んで、中身（本文と追記）を返す。読めなければ null */
 /* eslint-disable */
 /* ===== SEIZAコード 規格案 v0.2：符号の中身（描画と画像処理は含まない） =====
    規格案で決まっていること：タイル＝六角格子8×8点（目印4・番号8・データ40・BCH12）、ホワイトニング、
@@ -2036,7 +2039,52 @@ function makeCodeImage(text, opt = {}) {
 }
 // console.log(makeCodeImage("A"));
 
+/* --- SEIZA Tracker 用の関数（アプリから呼ぶのはこの2つ） --- */
+
+// 記録の配列（DB の records：step_no・done_on・company_no・result）から、
+// 追記タイル入りのコード画像を作る。工程が進むほどコードが大きくなる。
+function makeCodeFromRecords(text, records = []) {
+  const appends = records.map((r) => {
+    const d = new Date(r.done_on); // DB の日付（世界時間）を、この端末の日付にする
+    const ymd = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    return { proc: r.step_no, day: toDay(ymd), company: r.company_no, result: r.result };
+  });
+  let slots = 0; // 枠の数 ＝ いちばん大きい工程番号
+  records.forEach((r) => {
+    if (r.step_no > slots) slots = r.step_no;
+  });
+  return makeCodeImage(text, { appends, slots });
+}
+
+// 画像ファイル（<input type="file"> で選んだもの）を読んで、中身を返す。
+// 返すもの：{ msg: { text: 本文 }, appends: [{ proc, day, company, result }] }。読めなければ null。
+// 使い方：const data = await readCodeFromFile(file);
+function readCodeFromFile(file) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const canvas = document.createElement("canvas"); // 画素を取り出すための作業台
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      const result = readImage(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      if (result && result.res.msg) resolve(result.res);
+      else resolve(null);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(null);
+    };
+    img.src = url;
+  });
+}
+
 export {
+  makeCodeFromRecords,
+  readCodeFromFile,
   makeCodeImage,
   buildSymbol,
   drawSymbol,

@@ -11,7 +11,7 @@ function PartsSelect(props) {
         labelId="part-label"
         label="品番/製造番号"
         value={props.value}
-        onChange={(e) => props.onChange(e.target.value)}
+        onChange={(e) => props.setSelectedCode(e.target.value)}
       >
         {props.parts.map((part) => (
           <MenuItem key={part.id} value={part.code_text}>
@@ -20,7 +20,7 @@ function PartsSelect(props) {
         ))}
       </Select>
     </FormControl>
-  );
+  ); // 部品の一覧から、1つの部品を選ぶ
 }
 
 export default PartsSelect;

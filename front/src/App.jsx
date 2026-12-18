@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Title from "./components/Title";
-import MakeTab from "./components/MakeTab";
-import ReadTab from "./components/ReadTab";
+import MakeTab from "./components/make/MakeTab";
+import ReadTab from "./components/read/ReadTab";
 
 function App() {
   const [tab, setTab] = useState("make"); // 今どっちのタブか（"make" か "read"）
@@ -10,8 +10,8 @@ function App() {
   return (
     <>
       <Title />
-      <button onClick={() => setTab("make")}>作る</button>
-      <button onClick={() => setTab("read")}>読む・足す</button>
+      <button onClick={() => setTab("make")}>作る・追加</button>
+      <button onClick={() => setTab("read")}>読み取り</button>
       {tab === "make" ? <MakeTab /> : <ReadTab />}
     </>
   );
