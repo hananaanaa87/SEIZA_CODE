@@ -8,7 +8,7 @@ function MakeTab() {
   // const [companies, setCompanies] = useState([]);
   // const [companyId, setCompanyId] = useState("");
   const [parts, setParts] = useState([]); // 部品の一覧を入れる箱（最初は空の配列）
-  const [partId, setPartId] = useState(""); // 選んだ部品の code_text を入れる箱（最初は空）
+  const [selectedCode, setSelectedCode] = useState(""); // 選んだ部品の code_text を入れる箱（最初は空）
   const [codeUrl, setCodeUrl] = useState(""); // 作ったコードの画像を入れる箱（最初は空）
 
   // useEffect(() => {
@@ -37,9 +37,13 @@ function MakeTab() {
         onChange={setCompanyId}
       /> */}
       <br />
-      <PartsSelect parts={parts} value={partId} onChange={setPartId} />
+      <PartsSelect
+        parts={parts}
+        value={selectedCode}
+        onChange={setSelectedCode}
+      />
       <br />
-      <SeizaMakeButton setCodeUrl={setCodeUrl} text={partId} />
+      <SeizaMakeButton setCodeUrl={setCodeUrl} selectedCode={selectedCode} />
       <br />
       <SeizaCode url={codeUrl} />
     </>
