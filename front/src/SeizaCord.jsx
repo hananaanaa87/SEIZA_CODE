@@ -5,7 +5,7 @@ function SeizaCode(props) {
     <div>
       <img src={props.url} alt="SEIZAコード" width={300} />
       <div>
-        <button onClick={() => console.log("刻印機に送信しました")}>
+        <button onClick={() => alert("刻印機に送信しました")}>
           刻印機に送る
         </button>
         <a href={props.url} download="seiza-code.png">
